@@ -91,6 +91,7 @@ of version control:
 ```bash
 KAMAL_SERVER_HOST=your-server.example \
 KAMAL_PROXY_HOST=playmat.example \
+KAMAL_BUILDER=ssh://app@your-build-host.example \
 bin/kamal deploy
 ```
 
