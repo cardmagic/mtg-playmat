@@ -22,7 +22,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "solid_cache"
 gem "solid_objects", "~> 0.14.1"
 gem "solid_cable"
-gem "honeybadger", "~> 6.9"
+gem "sentry-rails", "~> 7.3"
 gem "opentelemetry-sdk"
 gem "opentelemetry-exporter-otlp"
 

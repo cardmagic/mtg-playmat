@@ -68,14 +68,9 @@ supervisor after Puma boots and stops it before Puma stops. One process means
 no poll to cross from a web thread to a worker. The plugin needs Puma in single
 mode, and it fails at boot when Puma is configured with workers.
 
-## Honeybadger tracing
+## Production monitoring
 
-Production exports OpenTelemetry spans to Honeybadger when
-`HONEYBADGER_API_KEY` is present. The traced interaction spans are
-`draw_card`, `play_from_hand`, and `toggle_tap`, with nested actor parse,
-apply, and commit spans. Keep the key in your secret manager or deployment
-environment. This repository does not store it. Set
-`OTEL_EXPORTER_OTLP_ENDPOINT` only when using a different OTLP collector.
+Rails sends exceptions to the MTG Playmat project in Rustrak through the Sentry SDK. Kamal mounts the project DSN read-only at `/run/rustrak.dsn`. OpenTelemetry uses `OTEL_EXPORTER_OTLP_ENDPOINT` for traces.
 
 The production deployment also runs a private Jaeger all-in-one accessory on
 `cf-docker` with persistent Docker-backed Badger storage. To view traces,

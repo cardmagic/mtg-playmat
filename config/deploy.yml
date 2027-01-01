@@ -30,7 +30,6 @@ registry:
 env:
   secret:
     - RAILS_MASTER_KEY
-    - HONEYBADGER_API_KEY
   clear:
     SOLID_OBJECTS_IN_PUMA: true
     RAILS_LOG_LEVEL: info
@@ -60,6 +59,7 @@ aliases:
   dbc: app exec --interactive --reuse "bin/rails dbconsole --include-password"
 
 volumes:
+  - "/etc/cf-rustrak-clients/mtg-playmat:/run/rustrak.dsn:ro"
   - "mtg-playmat-storage:/rails/storage"
 
 asset_path: /rails/public/assets
